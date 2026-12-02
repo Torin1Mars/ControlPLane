@@ -1,10 +1,10 @@
-from django.contrib.auth.base_user import BaseUserManager
-from django.contrib.auth.models import AbstractUser
+from django.contrib.auth.base_user import BaseUserManager, AbstractBaseUser
+from django.contrib.auth.models import AbstractUser, PermissionsMixin
 from django.db import models
+from django.utils import timezone
+
+
 # Create your models here.
-
-#TODO Need to sinchronise migrations or create new postgress db
-
 class UserManager(BaseUserManager):
 
     def create_user(self, email, password=None, **extra_fields):
@@ -42,27 +42,24 @@ class UserManager(BaseUserManager):
         return self.create_user(email, password, **extra_fields)
 
 
-class User(AbstractUser):
+class User(AbstractBaseUser, PermissionsMixin):
     class Status(models.TextChoices):
         ACTIVE = "active", "Active"
         SUSPENDED = "suspended", "Suspended"
         PENDING = "pending", "Pending"
 
-    email = models.EmailField(
-        unique=True,
-        max_length=254,
-
-    )
-
-    name = models.CharField(
-        max_length=120
-    )
+    email = models.EmailField(unique=True, max_length=254)
+    name = models.CharField(max_length=120)
 
     status = models.CharField(
         max_length=20,
         choices=Status.choices,
-        default=Status.ACTIVE
+        default=Status.ACTIVE,
     )
+
+    is_staff = models.BooleanField(default=False)
+    is_active = models.BooleanField(default=True)
+    date_joined = models.DateTimeField(default=timezone.now)
 
     objects = UserManager()
 
@@ -71,4 +68,3 @@ class User(AbstractUser):
 
     def __str__(self):
         return self.email
-
