@@ -21,6 +21,8 @@ from apps.accounts.models import User
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('accounts/', include("apps.accounts.urls")),
-    path('health/', lambda request: JsonResponse({"DatabaseCount": User.objects.count()}))
+    path('health/', lambda request: JsonResponse({"DatabaseCount": User.objects.count()})),
+    path('api/v1/accounts/', include("apps.accounts.urls")),
+    path('api/v1/companies/', include('apps.companies.urls')),
 ]
+
