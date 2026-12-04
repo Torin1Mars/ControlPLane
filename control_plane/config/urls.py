@@ -14,15 +14,28 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+import os
+
 from django.contrib import admin
 from django.http import JsonResponse
 from django.urls import path, include
 from apps.accounts.models import User
+from dotenv import load_dotenv
+
+load_dotenv()
+
+api_ver = os.getenv("API_VERSION", "v1")
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('health/', lambda request: JsonResponse({"DatabaseCount": User.objects.count()})),
-    path('api/v1/accounts/', include("apps.accounts.urls")),
-    path('api/v1/companies/', include('apps.companies.urls')),
+
+    path(f"api/{api_ver}/accounts/", include("apps.accounts.urls")),
+    path(f"api/{api_ver}/companies/", include('apps.companies.urls')),
+    path(f"api/{api_ver}/workspaces/", include('apps.workspaces.urls')),
+    path(f"api/{api_ver}/modules/", include('apps.modules_registry.urls')),
+    path(f"api/{api_ver}/provisioning/", include('apps.provisioning.urls')),
+    path(f"api/{api_ver}/audit/", include('apps.audit.urls')),
+
 ]
 

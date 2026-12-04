@@ -67,5 +67,15 @@ class ProvisioningJob(models.Model):
     class Meta:
         ordering = ["-created_at"]
 
+        constraints = [
+            models.UniqueConstraint(
+                fields=["workspace"],
+                condition=models.Q(
+                    status__in=["queued", "running"]
+                ),
+                name="uniq_active_prov_job_ws",
+            )
+        ]
+
     def __str__(self):
         return f"Provisioning {self.workspace} — {self.status}"

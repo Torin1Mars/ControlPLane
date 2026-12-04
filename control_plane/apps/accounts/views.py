@@ -1,6 +1,8 @@
+import os
 from multiprocessing.managers import Token
 
 import django.http
+from dotenv import load_dotenv
 from rest_framework import status, serializers
 
 from rest_framework.decorators import api_view, permission_classes
@@ -12,6 +14,7 @@ from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
 from .serializers import UserRegistrationSerializer
+load_dotenv()
 
 
 class LoginView(TokenObtainPairView):
@@ -59,7 +62,7 @@ def api_status(request:django.http.HttpRequest):
     return Response({
         "status":"ok",
         "application":"Open Control Plane",
-        "api_version": "v1.0.0"
+        "api_version": os.getenv("API_VERSION", "v1")
     })
 
 
