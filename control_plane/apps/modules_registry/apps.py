@@ -2,4 +2,5 @@ from django.apps import AppConfig
 
 
 class ModulesRegistryConfig(AppConfig):
-    name = 'modules_registry'
+    default_auto_field = "django.db.models.BigAutoField"
+    name = 'apps.modules_registry'

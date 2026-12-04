@@ -9,6 +9,8 @@ djangorestframework = "*"
 psycopg = "*"
 django-environ = "*"
 drf-spectacular = "*"
+python-dotenv = "*"
+djangorestframework-simplejwt = "*"
 
 [dev-packages]
 
