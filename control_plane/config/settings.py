@@ -45,12 +45,12 @@ INSTALLED_APPS = [
     'rest_framework',
     'rest_framework_simplejwt.token_blacklist',
 
-    'apps.accounts',
-    'apps.audit',
-    'apps.companies',
-    'apps.modules_registry',
-    'apps.provisioning',
-    'apps.workspaces',
+    "apps.accounts.apps.AccountsConfig",
+    "apps.companies.apps.CompaniesConfig",
+    "apps.workspaces.apps.WorkspacesConfig",
+    "apps.provisioning.apps.ProvisioningConfig",
+    "apps.modules_registry.apps.ModulesRegistryConfig",
+    "apps.audit.apps.AuditConfig",
 ]
 
 MIDDLEWARE = [
@@ -108,6 +108,8 @@ TEMPLATES = [
 ]
 
 WSGI_APPLICATION = 'config.wsgi.application'
+
+ASGI_APPLICATION = "config.asgi.application"
 
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
