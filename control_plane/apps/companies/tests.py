@@ -1,3 +1,5 @@
+import os
+
 from rest_framework import status
 from rest_framework.test import APITestCase
 
@@ -11,6 +13,9 @@ from ..accounts.models import User
 class CompaniesAPITests(APITestCase):
 
     def setUp(self):
+
+        api_ver = os.getenv("API_VERSION", "v1")
+
         self.password = "StrongTestPassword123!"
 
         self.owner = User.objects.create_user(
@@ -48,7 +53,7 @@ class CompaniesAPITests(APITestCase):
             role=CompanyMembership.Role.MEMBER,
         )
 
-        self.url = "/api/v1/companies/"
+        self.url = f"/api/{api_ver}/companies/"
 
     def authenticate(self, user):
         self.client.force_authenticate(user=user)

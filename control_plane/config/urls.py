@@ -22,6 +22,12 @@ from django.urls import path, include
 from apps.accounts.models import User
 from dotenv import load_dotenv
 
+from drf_spectacular.views import (
+    SpectacularAPIView,
+    SpectacularSwaggerView,
+    SpectacularRedocView,
+)
+
 load_dotenv()
 
 api_ver = os.getenv("API_VERSION", "v1")
@@ -37,5 +43,8 @@ urlpatterns = [
     path(f"api/{api_ver}/provisioning/", include('apps.provisioning.urls')),
     path(f"api/{api_ver}/audit/", include('apps.audit.urls')),
 
+    path("api/schema/",SpectacularAPIView.as_view(),name="schema"),
+    path("api/docs/",SpectacularSwaggerView.as_view(url_name="schema"),name="swagger-ui"),
+    path("api/redoc/",SpectacularRedocView.as_view(url_name="schema"),name="redoc"),
 ]
 

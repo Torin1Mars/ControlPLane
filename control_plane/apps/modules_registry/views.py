@@ -115,7 +115,7 @@ class CompanyModuleUpdateView(APIView):
 
             record_audit_event(
                 actor=request.user,
-                company=company,
+                company=membership.company,
                 event_type="company.module_updated",
                 description=(
                     f"Module '{module.name}' was "

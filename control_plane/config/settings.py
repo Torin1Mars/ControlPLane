@@ -44,6 +44,7 @@ INSTALLED_APPS = [
 
     'rest_framework',
     'rest_framework_simplejwt.token_blacklist',
+    "drf_spectacular",
 
     "apps.accounts.apps.AccountsConfig",
     "apps.companies.apps.CompaniesConfig",
@@ -77,6 +78,29 @@ REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [
         "rest_framework_simplejwt.authentication.JWTAuthentication",
     ],
+
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+}
+
+SPECTACULAR_SETTINGS = {
+    "TITLE": "OpenPLM Control Plane API",
+    "DESCRIPTION": """
+    Central administration API for the OpenPLM platform.
+
+    Responsible for:
+    - User authentication
+    - Company management
+    - Workspace management
+    - Module management
+    - Workspace provisioning
+    - Audit logging
+    """,
+
+    "VERSION": "1.0.0",
+    "SERVE_INCLUDE_SCHEMA": False,
+
+    # Pin ReDoc to v2 for compatibility with drf-spectacular
+    "REDOC_DIST": "https://cdn.jsdelivr.net/npm/redoc@2.5.4",
 }
 
 SIMPLE_JWT = {
