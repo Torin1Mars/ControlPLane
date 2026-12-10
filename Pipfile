@@ -11,6 +11,8 @@ django-environ = "*"
 python-dotenv = "*"
 djangorestframework-simplejwt = "*"
 drf-spectacular = "*"
+dotenv = "*"
+django-cors-headers = "*"
 
 [dev-packages]
 

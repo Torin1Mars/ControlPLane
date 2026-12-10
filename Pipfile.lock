@@ -1,7 +1,7 @@
 {
     "_meta": {
         "hash": {
-            "sha256": "f9eda87fbb00488cf708c4f2818c138c210dca6853ffe287e22b7d09565d4e21"
+            "sha256": "0aeb418c01830526093650359cad39c17bb2a563a6a77272be728933662c92e5"
         },
         "pipfile-spec": 6,
         "requires": {
@@ -41,6 +41,15 @@
             "markers": "python_version >= '3.12'",
             "version": "==6.1.4"
         },
+        "django-cors-headers": {
+            "hashes": [
+                "sha256:15c7f20727f90044dcee2216a9fd7303741a864865f0c3657e28b7056f61b449",
+                "sha256:fe5d7cb59fdc2c8c646ce84b727ac2bca8912a247e6e68e1fb507372178e59e8"
+            ],
+            "index": "pypi",
+            "markers": "python_version >= '3.9'",
+            "version": "==4.9.0"
+        },
         "django-environ": {
             "hashes": [
                 "sha256:8dbe8a57f0a540ab8abd6f54f230de5e99e3a2c9d797cb9caecb037bca3d47d8",
@@ -67,6 +76,13 @@
             "index": "pypi",
             "markers": "python_version >= '3.9'",
             "version": "==5.5.1"
+        },
+        "dotenv": {
+            "hashes": [
+                "sha256:29cf74a087b31dafdb5a446b6d7e11cbce8ed2741540e2339c69fbef92c94ce9"
+            ],
+            "index": "pypi",
+            "version": "==0.9.9"
         },
         "drf-spectacular": {
             "hashes": [
